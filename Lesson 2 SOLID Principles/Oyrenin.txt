@@ -1,0 +1,1 @@
+FactoryMethod _ AbstractFactory _ Prototype

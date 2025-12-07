@@ -1,0 +1,3 @@
+Amin     => Bridge
+Muhammed => Decorator
+Rafiyev  => Facade

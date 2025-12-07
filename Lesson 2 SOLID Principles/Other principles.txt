@@ -1,0 +1,1 @@
+SOLID / DRY / KISS / YAGNI principles

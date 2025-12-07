@@ -1,0 +1,4 @@
+1 Proxy
+1 FlyWeight
+
+UML diagramlari ve commentleri ile.

@@ -1,0 +1,10 @@
+3 dene Design Pattern-lerden UML uchun,
+Class Diagram-a baxaraq numune yazmaq.
+
+1-i Creational Design Pattern-den
+1-i Behavioral Design Pattern-den
+1-i ise Structural Design Pattern-den
+
+
+Yazdiginiz tapshirigin UML shekilini de screenshot edib,
+ev tapshirigi faylinda zip edib atmaq.

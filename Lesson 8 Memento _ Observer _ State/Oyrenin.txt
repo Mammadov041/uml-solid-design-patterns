@@ -1,0 +1,3 @@
+Visitor               =>  Nezrin
+Orxan                 =>  Strategy
+Rovshen               =>  Template

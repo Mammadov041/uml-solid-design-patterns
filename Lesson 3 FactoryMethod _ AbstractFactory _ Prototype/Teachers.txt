@@ -1,0 +1,4 @@
+Penahli     => Builder Design  Patterin
+Seid        => Adapter Design  Patterin
+Nezrin      => Singleton Design  Patterin
+Rovshen     => Composite Design  Patterin

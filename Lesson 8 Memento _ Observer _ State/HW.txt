@@ -1,0 +1,6 @@
+State
+Memento
+Observer
+
+
+Herbir design patterine numune ve numunenin UML  diaqramini cekin

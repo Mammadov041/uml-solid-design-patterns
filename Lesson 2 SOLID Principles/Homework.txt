@@ -1,0 +1,3 @@
+SOLID Principles
+
+Her bir Prinsipe aid Task yazmaq, ve Comment-de qeydler aparmaq

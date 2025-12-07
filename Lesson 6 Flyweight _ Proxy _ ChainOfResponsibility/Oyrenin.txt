@@ -1,0 +1,5 @@
+Lesson 7 Command _ Iterator _ Mediator
+
+Sevgi   => Command
+Hamza   => Iterator
+Orxan   => Mediator

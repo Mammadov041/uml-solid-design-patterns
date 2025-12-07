@@ -1,0 +1,154 @@
+/////////////////////////////////////Before/////////////////////////////////
+
+
+
+using System;
+
+// Without Builder Pattern
+
+// Product
+class ComputerWithoutBuilder
+{
+    public string CPU { get; set; }
+    public string Memory { get; set; }
+    public string Storage { get; set; }
+
+   
+    public ComputerWithoutBuilder(string cpu, string memory, string storage)
+    {
+        CPU = cpu;
+        Memory = memory;
+        Storage = storage;
+    }
+
+    
+    public ComputerWithoutBuilder(string cpu, string memory, string storage, string graphicsCard, string soundCard)
+        : this(cpu, memory, storage)
+    {
+        // Set graphicsCard and soundCard properties
+    }
+
+    
+
+    public void Display()
+    {
+        Console.WriteLine($"CPU: {CPU}, Memory: {Memory}, Storage: {Storage}");
+        
+    }
+}
+
+class ProgramWithoutBuilder
+{
+    static void Main()
+    {
+        
+        ComputerWithoutBuilder desktopWithoutBuilder = new ComputerWithoutBuilder("Intel i7", "16GB RAM", "1TB HDD");
+
+       
+        desktopWithoutBuilder.Display();
+    }
+}
+
+
+
+////////////////////////////////////After//////////////////////////////
+
+
+using System;
+
+// Product
+class Computer
+{
+    public string CPU { get; set; }
+    public string Memory { get; set; }
+    public string Storage { get; set; }
+
+    public void Display()
+    {
+        Console.WriteLine($"CPU: {CPU}, Memory: {Memory}, Storage: {Storage}");
+    }
+}
+
+// Builder interface
+interface IComputerBuilder
+{
+    void BuildCPU(string cpu);
+    void BuildMemory(string memory);
+    void BuildStorage(string storage);
+    Computer GetResult();
+}
+
+// ConcreteBuilder
+class DesktopBuilder : IComputerBuilder
+{
+    private Computer computer = new Computer();
+
+    public void BuildCPU(string cpu)
+    {
+        computer.CPU = cpu;
+    }
+
+    public void BuildMemory(string memory)
+    {
+        computer.Memory = memory;
+    }
+
+    public void BuildStorage(string storage)
+    {
+        computer.Storage = storage;
+    }
+
+    public Computer GetResult()
+    {
+        return computer;
+    }
+}
+
+// Director 
+class ComputerDirector
+{
+    public Computer Construct(IComputerBuilder builder)
+    {
+        builder.BuildCPU("Intel i7");
+        builder.BuildMemory("16GB RAM");
+        builder.BuildStorage("1TB HDD");
+        return builder.GetResult();
+    }
+}
+
+// Client
+class Program
+{
+    static void Main()
+    {
+        IComputerBuilder desktopBuilder = new DesktopBuilder();
+        ComputerDirector director = new ComputerDirector();
+
+        Computer desktop = director.Construct(desktopBuilder);
+
+        desktop.Display();
+    }
+}
+
+
+
+///////////////////////////////Explanation//////////////////////////////////////
+
+
+
+
+Builder design pattern, bir obyektin kompleks tərkibini addımlı şəkildə yaratmağa imkan verən bir yaradıcı dizayn şablonudur. Bu şablon, kompleks bir obyektin yaradılmasını onun təsviri ilə ayıraraq, eyni yaratma prosesinin müxtəlif təsvirini yaratmağa imkan verir. Builder dizayn şablonu, obyektin bir çox əlavə komponent və ya konfiqurasiyalarla yaradılması tələb olunduğu zaman xüsusi olaraq yararlıdır.
+
+Builder şablonunun əsas ideyası, kompleks bir obyekti qurmağa məsul olan müstəqil bir builder sinifinin olmasıdır. Müştəri kodu builder ilə əlaqə saxlayaraq obyektin istifadəçi tərəfindən yaradılması üçün təyinatı və tənzimləməsini təyin edir. Yaradılma prosesi başa çatdıqda, müştəri obyekti builder-dan əldə edir.
+
+İşte Builder şablonunun əsas komponentləri:
+
+Product: Bu, Builderin inşa etmək üçün məsul olduğu kompleks obyektidir. Genelliklə birdən çox hissə və ya komponentə sahibdir.
+
+Builder: Bu, kompleks obyektin hər bir hissəsini qurmağa dair metodları təyin edən bir interfeys və ya abstrakt sinifdir. Konkret builderlar, məhsulun xüsusi təsvirini yaratmaq üçün bu metodları həyata keçirirlər.
+
+ConcreteBuilder: Bunlar, məhsulun hissələrini qurmaq və bir araya gətirmək üçün Builder interfeysini həyata keçirən siniflərdir. Hər konkret builder, məhsulu yaratmaq üçün xüsusi bir təlimat verir.
+
+Director: Bu, builder istifadə edərək inşa prosesini tənzimləyən əlavə bir sinifdir. Müştəri kodunu həqiqi quruluş addımlarından uzaqlaşdıraraq builder-dan nəticəni əldə etmək üçün daha yüksək səviyyəli bir interfeys təqdim edir.
+
+Client: Bu, Builder şablonunu istifadə edən siniftir. Müştəri, məhsulu təyin etmək və son nəticəni əldə etmək üçün builder ilə əməkdaşlıq edir.

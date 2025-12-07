@@ -1,0 +1,5 @@
+https://github.com/tssovi/grokking-the-object-oriented-design-interview
+
+https://paulrumyancev.medium.com/uml-class-diagram-arrows-guide-37e4b1bb11e
+
+https://www.softwareideas.net/csharp-uml-class
